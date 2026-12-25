@@ -1,0 +1,8 @@
+# Versions on the original machine (Python 3.12.5). The training runs used the CUDA 13.0 build of torch (2.13.0+cu130).
+h5py==3.16.0
+matplotlib==3.11.1
+numpy==2.5.4
+reportlab==5.0.1
+scikit-learn==1.9.0
+scipy==1.17.1
+torch==2.13.0
