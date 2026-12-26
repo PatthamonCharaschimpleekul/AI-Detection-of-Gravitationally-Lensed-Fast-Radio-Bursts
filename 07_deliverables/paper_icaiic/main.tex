@@ -67,7 +67,7 @@ two bursts with a differentiable correlation layer before fusing them. In a pre-
 sources, each scored by a model that never saw it, the network recovers \OofSix\ of lensed pairs at 1\% false-positive rate
 within the simulated nuisance ranges, against \OofGBM\ for the best physics- or feature-based baseline (paired gain \OofDiff). On \SfiveTransferPairs\ real cross-source pairs (known
 negatives), the false-positive rate at simulated-twin thresholds is \SfiveTransferSix, but thresholds frozen on validation
-give \TbFrozenFPRSix\ on the test sources, so a search must calibrate on real negatives. Copies of a real burst are
+give \TbFrozenFPRSix\ on simulated test pairs, so a search must calibrate on real negatives. Copies of a real burst are
 recognized as often as copies of its template. Survey geometry
 limits discovery more than the classifier does: a transit telescope records both copies for only about 2\% of lenses,
 whereas an all-sky monitor would find about \GainAllSkyOne\ times more lensed repeaters among the same sources.
@@ -170,14 +170,15 @@ shift, residual dispersion, scattering and scintillation, so that only the ident
 lensed from repeat pairs. Probes that look at one member at a time cannot tell the classes apart (AUC $\le0.53$).
 
 \textbf{Nuisance ranges.} Time shifts are uniform within $\pm10$ samples. The residual dispersion measure is normal with zero
-mean and a standard deviation equal to the catalog error times the ratio of template S/N to injected S/N, since each burst
+mean and a standard deviation equal to the catalog error times the ratio of template S/N to injected S/N (median 0.13\,pc\,cm$^{-3}$ at S/N\,25), since each burst
 is dedispersed at its own measured value. In half of the pairs, one member is convolved with an exponential scattering tail
 whose time at 600\,MHz, $\tau_{600}$, is log-uniform from 0.01 to 1\,ms and scales as $\nu^{-4}$. Scintillation multiplies
 each channel by a unit-mean Gamma variate of shape $\max(1,\Delta\nu_{\rm ch}/\Delta\nu_{\rm s})$, where
 $\Delta\nu_{\rm ch}=1.56$\,MHz is the channel width and $\Delta\nu_{\rm s}$ the scintillation bandwidth of the source
 (49\,kHz where unmeasured). The three impostor types are equally likely. Scattering in the host galaxy and the Milky Way is
 common to both images and already in the template, so only the lens galaxy adds a difference, which should be small for the
-early-type lenses that dominate the optical depth. We found no published distribution of this differential scattering, so
+early-type lenses that dominate the optical depth: they hold little cold gas, and galaxy haloes crossed by FRB sightlines add
+very little scattering~\cite{Ocker2021}. We found no published distribution of this differential scattering, so
 the 1\,ms limit is an assumption, which Section~\ref{sec:limits} tests.
 
 \textbf{Splits and frozen sets.} Whole sources are assigned to train, validation or test, 60/20/20 by burst count.
@@ -227,8 +228,7 @@ decay $10^{-4}$), 1000 warm-up steps and cosine decay. The checkpoint is selecte
 
 \section{Evaluation Without Real Positives}
 \label{sec:validation}
-\textbf{Pre-registered test.} Every choice described here was written into a plan before the result it affects was known.
-The primary comparison is model 6 against the best of the cross-correlation, physics and feature baselines
+\textbf{Pre-registered test.} The rules below were written into a plan before the results they affect were known. The primary comparison is model 6 against the best of the cross-correlation, physics and feature baselines
 (Section~\ref{sec:results}) on the validation set, which is the GBM. Model 6 counts as better only if the lower 95\% bound
 of the paired recall difference is above zero. The validation interval was wide (half-width 0.16), so a pre-registered
 trigger replaced the fixed test split by five source-grouped folds over all 80 sources with at least two templates (16 per
@@ -293,15 +293,12 @@ machine, whose validation recall is 0.05 lower (\ReproSeeds), so this column is 
 \end{table}
 
 \textbf{Main result.} Model 6 meets the pre-registered criterion. Over all 80 sources it recovers \OofSix\ of lensed pairs
-against \OofGBM\ for the GBM, a paired gain of \OofDiff\ whose lower bound is above zero (Table~\ref{tab:main}). With a separate threshold for each fold the recalls would be \OofPerFoldSix\ and \OofPerFoldGBM. The gain agrees with the development rehearsal (\DiffOOF) and appears on every set: +0.39 on
-validation and \TbDiff\ on the 20 test sources, where the second machine's seeds stand in for model 6. On validation, every
-learned model that trained scores above all three baselines. The AUCs are
-much closer (\OofAucSix\ against \OofAucGBM), which places the gain in the low-false-positive tail where a search operates.
-Recall varies between folds (\OofFoldRangeSix\ for model 6, \OofFoldRangeGBM\ for the GBM).
+against \OofGBM\ for the GBM, a paired gain of \OofDiff\ whose lower bound is above zero (Table~\ref{tab:main}). With one threshold per fold the recalls are \OofPerFoldSix\ and \OofPerFoldGBM. The gain agrees with the development rehearsal (\DiffOOF) and with the validation and test sets (Table~\ref{tab:main}). On validation, every learned model that trained beats all three baselines. The AUCs are closer (\OofAucSix\ against \OofAucGBM), which places the gain at low false-positive rates, around the 1\% operating point.
+Folds span \OofFoldRangeSix\ (GBM: \OofFoldRangeGBM).
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{fig_snr.pdf}
+\includegraphics[width=0.88\columnwidth]{fig_snr.pdf}
 \caption{Recall at 1\% FPR against pair minimum S/N on the test set (20 test sources; 537, 320, 118 and 25 lensed pairs per
 bin), from the single test run. Model 6: mean and range of the three second-machine seeds; dashed: the same seeds on the
 validation set.}
@@ -309,13 +306,10 @@ validation set.}
 \end{figure}
 
 \textbf{Sensitivity and errors.} On the test sources the gain holds in every S/N bin (Fig.~\ref{fig:snr}). Every method
-recalls less than on validation (Table~\ref{tab:main}), the untrained cross-correlation and physics fit included, which
-suggests that the test sources are intrinsically harder. At the pooled 1\% threshold of the primary test, \OofFPenv\ false positives of
-model 6 are impostors with a shared envelope (I1 or I1+I2) and only \OofFPrepeat\ are plain repeats, so the
-remaining errors sit in the physically hardest case. Model 6 (seed 0) labels 95\% of lensed pairs
+recalls less than on validation (Table~\ref{tab:main}), the untrained cross-correlation and physics fit included, so the test sources are probably harder. At the pooled 1\% threshold of the primary test, \OofFPenv\ false positives of
+model 6 are impostors with a shared envelope (I1 or I1+I2) and only \OofFPrepeat\ are plain repeats. Model 6 (seed 0) labels 95\% of lensed pairs
 from unseen sources correctly but only 32\% of their repeat pairs, compared with 86\% on training sources. It mostly calls
-the unseen repeats unrelated, so part of its capacity memorizes source identity. Three training variants aimed at this (merging the
-repeat and unrelated targets, a random bandpass, or both) did not raise recall ($-$0.02 to +0.00).
+the unseen repeats unrelated, so part of its capacity memorizes source identity. Merging the repeat and unrelated targets in training, a random bandpass, or both did not raise recall ($-$0.02 to +0.00).
 
 \begin{table}[t]
 \caption{Ablations of model 6 on the second machine, three seeds each: seed-mean recall at 1\% FPR and paired difference
@@ -340,9 +334,8 @@ Without impostors in training, the network takes envelope-sharing bursts of one 
 similar templates helps slightly in every seed, but its interval includes zero and it biased a learned likelihood ratio low by about
 1\,dex on a closed-form benchmark, so we do not adopt it. Among the
 architectures on the 80-source folds, model 6 leads the classic Siamese network by \OofSixMinusFive, the two-channel CNN by
-\OofSixMinusFour\ and cross-attention by \OofSixMinusSeven. Only the last interval excludes zero, so the folds support the
-ranking without resolving every gap. The CNN and the classic Siamese network also beat the GBM (\OofFourMinusGBM\ and
-\OofFiveMinusGBM), while the interval for cross-attention includes zero (\OofSevenMinusGBM).
+\OofSixMinusFour\ and cross-attention by \OofSixMinusSeven. Only the last interval excludes zero. The CNN and the classic Siamese network also beat the GBM (\OofFourMinusGBM\ and
+\OofFiveMinusGBM), but cross-attention may not (\OofSevenMinusGBM).
 
 \begin{table}[t]
 \caption{Real-data validation of model 6: validation sources on two machines, and all 80 sources with the out-of-fold
@@ -372,37 +365,39 @@ Frozen-set hashes & reference & 7/7 match & \\
 models and 3 baselines meet the twin-threshold criterion once short real windows are filled out with off-pulse noise, as the
 simulated backgrounds already are. Model 6's real-to-twin rank correlation also reaches the twin-to-twin ceiling on both
 machines (Table~\ref{tab:real}). Before the fill, model 6 flagged real pairs whose windows shared zero-padded edges, a
-format mismatch that the twin test exposed. Copies of a real burst are recognized as often as copies of its smooth template, and noise-only copies never are. Model 6
-therefore
-does not rely on template smoothness or shared noise, whereas the classic Siamese network does (ratio 0.72 to 0.84). In the
+format mismatch that the twin test exposed. Copies of a real burst are recognized as often as copies of its smooth template, and noise-only copies never are. Model 6 therefore does not
+rely on template smoothness or shared noise; the classic Siamese network does (ratio 0.72 to 0.84). In the
 test run, with each fold's model scoring real pairs of its own held-out sources, the check passes for model 6 and all three baselines on all 80 sources (\SfiveTransferPairs\ pairs, at most 4000 per fold). Thresholds frozen on validation at a
 nominal 1\%, by contrast, give a realized false-positive rate of \TbFrozenFPRSix\ for model 6 on the simulated pairs of the
 test sources (GBM: \TbFrozenFPRGBM), so a search must set its thresholds on real negatives.
 
-Cross-source pairs are easy negatives, however, whereas nearly all false positives of model 6 are same-source impostors. The
-transfer check therefore does not bound the false-positive rate on real same-source pairs. The
-pre-registered plan keeps such pairs closed to the trained models until the search; so far they entered only the simulator
-checks, as summary statistics. Once the search opens, that rate can be estimated from bursts of one source within
-a single transit, whose separations are far shorter than galaxy-lens delays.
+Cross-source pairs are easy negatives, however, whereas nearly all false positives of model 6 are same-source impostors, so
+this check does not bound the false-positive rate on real same-source pairs. The pre-registered plan keeps those closed to the
+trained models until the search; so far they entered only simulator checks, as summary statistics. The rate can then be
+estimated from bursts of one source within a single transit, whose separations are far shorter than galaxy-lens delays. Such
+bursts are also the most likely to share a propagation imprint, so we expect the estimate to err on the high side.
 
 \textbf{Operating point.} A 1\% false-positive rate over the 78{,}701 same-source pairs of Catalog~2 would mean about 790 false
 alarms. The real number depends on how common impostors are: at the pooled threshold only \OofFPrepeat\ of 10{,}000
-simulated plain repeats pass, against 191 of 6577 envelope-sharing impostors. At a 0.1\% false-positive rate, recall on the
-test sources is 0.18 to 0.22 for model 6 and 0.040 for the GBM. The classifier is therefore a filter, not a stand-alone
-detector: its candidates would go to the timing test of
-Section~\ref{sec:geometry}, which asks whether several burst pairs share one delay; we have not yet evaluated the two jointly.
+simulated plain repeats pass, against 191 of 6577 envelope-sharing impostors. Below 1\% the advantage of
+model 6 is not resolved. In a post hoc analysis of the same 80-source scores, recall at 0.5\% is 0.264 [0.079, 0.488] against
+0.137 [0.074, 0.190] for the GBM (paired gain +0.143 [$-$0.004, +0.310]), and at 0.1\% it is 0.023 [0.011, 0.248] against
+0.034 [0.019, 0.075]. The 0.1\% threshold rests on only 20 negatives, and for model 6 one source supplies 19 of them. On the 20 test
+sources (S/N\,$\ge25$) recall at 0.1\% is 0.18 to 0.22 against 0.040. The classifier is
+therefore a filter, not a stand-alone detector: its candidates would go to the timing test of Section~\ref{sec:geometry}, which
+asks whether several burst pairs share one delay. The combination is not yet tested.
 
-\textbf{Efficiency.} Model 6 is small in absolute terms (259k parameters) but the largest and slowest of the learned models. On
-the laptop GPU (bfloat16, both orders) it scores 530 pairs per second, against 3190 for the two-channel CNN (72k parameters),
-1750 for the classic Siamese network (96k) and 1610 for cross-attention (106k). On the desktop GPU it
-scores 1149 pairs per second (70\,s for all same-source pairs of Catalog~2).
+\textbf{Efficiency.} Model 6 is small (259k parameters) but the largest and slowest of the learned models. On the desktop GPU
+(bfloat16, both orders) it scores 1110 pairs per second, against 7100 for the two-channel CNN (72k parameters), 3970 for the
+classic Siamese network (96k) and 3640 for cross-attention (106k); the laptop runs at just under half these speeds. All
+same-source pairs of Catalog~2 take about 70\,s.
 
 \section{Survey Geometry and Deployment}
 \label{sec:geometry}
-A lensed repeater can also be found without a classifier. A galaxy lens fixes $\Delta t$ far more precisely than the
+A lensed repeater can also be found from timing alone. A galaxy lens fixes $\Delta t$ far more precisely than the
 catalog's 4\,ms timing, so two burst pairs $(i,j)$ and $(k,l)$ of one source with $|\Delta t_{ij}-\Delta t_{kl}|$ below four combined
 timing errors already form a significant pattern. We calibrated this timing test on burst lists scrambled by
-whole sidereal days and confirmed its false-alarm rate on independent scrambles (\FarHeldOut).
+whole sidereal days and confirmed its false-alarm rate (\FarHeldOut).
 
 Both the classifier and the timing test need the copies to be recorded. CHIME is a transit telescope, so every recorded
 burst arrives within a window of width $W(\delta)=2\theta_{\rm EW}/(15^\circ\,\mathrm{h}^{-1}\cos\delta)$ around transit,
@@ -419,9 +414,8 @@ with each source's redshift, burst times and exposure gives a median $p_{\rm ali
 The expected number of detectable lensed repeaters in the Catalog~2 sample is \NexpLo\ without magnification bias and
 \NexpHi\ with it (slope 1.5), to one significant figure, so a null search is the expected outcome. A 10-year transit survey gains less than a factor of two, because the
 alignment requirement remains, whereas an all-sky monitor watching the same sources gains a factor of about
-\GainAllSkyOne. In transit surveys, including drift-scan
-arrays such as CHORD~\cite{Vanderlinde2019}, the classifier would vet the rare single recorded copy; its full value lies with
-wide-field monitors such as BURSTT~\cite{Ho2023}.
+\GainAllSkyOne. In transit surveys, including CHORD~\cite{Vanderlinde2019}, the classifier would vet the rare recorded copy; its full value lies with
+wide-field monitors like BURSTT~\cite{Ho2023}.
 
 \section{Discussion and Limitations}
 \label{sec:limits}
@@ -433,16 +427,16 @@ through a scattering disc in the lens galaxy~\cite{Wucknitz2021} would be missed
 nuisance ranges, the impostor model and how faithfully the templates represent bursts. On a stress set of the test sources
 (time shifts doubled, residual dispersion tripled, scattering up to 3\,ms, a random bandpass; S/N\,$\ge10$), recall falls from
 \TeSix\ to \StSix\ for model 6 and from \TeGBM\ to \StGBM\ for the GBM: the ranking holds, but the absolute values do not carry
-over. The real-burst proxy and the transfer checks bound this dependence but do not remove it. Twenty sources per test set and 16 per fold leave wide intervals. The second machine
+over. The real-data checks bound this dependence but do not remove it. Twenty sources per test set and 16 per fold leave wide intervals. The second machine
 reproduced the data bit for bit but placed model 6 about 0.05 recall below the original seeds, an offset
-comparable to some gaps between architectures. The runs differ in GPU, PyTorch version and number of data-loading workers,
-which changes the stream of training pairs, and we have not isolated the cause. Finally, all lenses are modeled as singular isothermal spheres.
+comparable to some gaps between architectures. The runs differ in GPU, PyTorch version and number of data-loading workers, which
+changes the training pairs; the cause is not isolated. Finally, all lenses are modeled as singular isothermal spheres.
 
 \section{Conclusion}
 A small Siamese network that aligns two bursts before comparing them recovers \OofSix\ of simulated
 lensed pairs built from real FRB spectra at a 1\% false-positive rate, against \OofGBM\ for the best physics- or feature-based
 baseline, in a pre-registered test run once over all sources. This holds within the simulated nuisance ranges, in particular
-for differential scattering $\tau_{600}\le1$\,ms. It passes real-data checks designed for a detector without real positives. Transit geometry is
+for differential scattering $\tau_{600}\le1$\,ms; below a 1\% false-positive rate the advantage is not resolved. It passes real-data checks that need no real positives. Transit geometry is
 a bigger obstacle to finding lensed repeaters than classification accuracy, which points such detectors toward wide-field
 radio arrays. All inputs are
 public (CHIME/FRB Catalog~2~\cite{CHIME2025cat2}), and the code, frozen-set manifests, hashes and
