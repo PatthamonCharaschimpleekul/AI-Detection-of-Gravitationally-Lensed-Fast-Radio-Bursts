@@ -220,7 +220,7 @@ def fig_concept():
         b.append(f'<line x1="{sx + 3 * np.cos(ang):.1f}" y1="{sy + 3 * np.sin(ang):.1f}" x2="{sx + 7.5 * np.cos(ang):.1f}" '
                  f'y2="{sy + 7.5 * np.sin(ang):.1f}" stroke="{ORANGE}" stroke-width="1"/>')
     b.append(f'<circle cx="{sx}" cy="{sy}" r="2.4" fill="{ORANGE}"/>')
-    b.append(text(sx, 134, "repeating FRB", "ts", "middle") + text(sx, 144, "source", "ts", "middle"))
+    b.append(text(sx, 134, "repeating FRB", "ts", "middle") + text(sx, 146, "source", "ts", "middle"))
     b.append(f'<ellipse cx="{lx}" cy="{ly}" rx="34" ry="22" fill="url(#lens)"/>')
     b.append(f'<ellipse cx="{lx}" cy="{ly}" rx="9" ry="6" fill="#f7e2b5" stroke="#d2ad6c" stroke-width="0.6"/>')
     b.append(text(lx + 38, ly + 3, "lens galaxy", "ts"))
@@ -239,8 +239,8 @@ def fig_concept():
     c2 = dispersed(12, scint=0.45, amp=0.7, scat=2.5)
     b.append(tile(386, 34, 56, 44, c1, border=BLUE, bw=1.1))
     b.append(tile(386, 114, 56, 44, c2, border=ORANGE, bw=1.1))
-    b.append(text(414, 30, "copy 1", "tx", "middle") + text(402, 170, "copy 2: same burst,", "tx", "middle"))
-    b.append(text(402, 179, "new propagation imprint", "tx", "middle"))
+    b.append(text(414, 30, "copy 1", "tx", "middle") + text(398, 170, "copy 2: same burst,", "tx", "middle"))
+    b.append(text(398, 181, "new propagation imprint", "tx", "middle"))
     b.append(text(382, 40, "800", "tx", "end") + text(382, 78, "400", "tx", "end") + text(382, 59, "MHz", "tx", "end"))
     # burst timeline: every burst repeats after the same delay
     ty = 196
@@ -252,7 +252,7 @@ def fig_concept():
         b.append(f'<line x1="{t}" y1="{ty - 9}" x2="{t}" y2="{ty}" stroke="{BLUE}" stroke-width="2"/>')
         b.append(f'<line x1="{t + dt}" y1="{ty - 6}" x2="{t + dt}" y2="{ty}" stroke="{ORANGE}" stroke-width="2"/>')
     b.append(f'<path d="M{t1[0]},{ty - 13} L{t1[0] + dt},{ty - 13}" stroke="{INK2}" stroke-width="0.8" marker-start="url(#ah)" marker-end="url(#ah)"/>')
-    b.append(text(t1[0] + dt / 2, ty - 18, "Δt of days to months, identical for every burst", "tx", "middle"))
+    b.append(text(14, ty - 18, "Δt of days to months, identical for every burst", "tx"))
     # panel (b): transit alignment
     X0 = 464
     b.append(rect(X0, 4, 248, 206, fill="#ffffff", stroke=LINE, rx=6))
@@ -264,7 +264,7 @@ def fig_concept():
     win = 6.0
 
     def row(y, label, sub, frac, ok):
-        out = [text(ax0, y - 33, label, "tb"), text(ax0, y - 19, sub, "tx")]
+        out = [text(ax0, y - 34.5, label, "tb"), text(ax0, y - 18, sub, "tx")]
         out.append(f'<line x1="{ax0}" y1="{y}" x2="{ax1}" y2="{y}" stroke="{INK2}" stroke-width="0.8"/>')
         for d in range(days):
             cx = ax0 + per * (d + 0.5)
@@ -278,97 +278,98 @@ def fig_concept():
             out.append(f'<line x1="{cc:.1f}" y1="{y - 8}" x2="{cc:.1f}" y2="{y}" stroke="{col}" stroke-width="2"' + ("" if ok else ' stroke-dasharray="2 1.5"') + '/>')
             out.append(f'<path d="M{cx:.1f},{y + 6} Q{(cx + cc) / 2:.1f},{y + 18} {cc:.1f},{y + 6}" stroke="{col}" stroke-width="0.7" fill="none" marker-end="url(#{"aho" if ok else "ah"})"/>')
         mark = "✓ copies recorded" if ok else "✗ copies missed"
-        out.append(text(ax1, y - 33, mark, "ts", "end", f'fill="{GREEN if ok else ORANGE}"'))
+        out.append(text(ax1, y - 34.5, mark, "ts", "end", f'fill="{GREEN if ok else ORANGE}"'))
         return out
 
     b += row(94, "Δt ≠ n·T_sid", "copies arrive between transits", 0.37, False)
-    b += row(150, "Δt ≈ n·T_sid (within minutes)", "copies arrive inside the window", 0.0, True)
+    b += row(150, "Δt ≈ n·T_sid", "within minutes: copies arrive in the window", 0.0, True)
     for d in range(days):
-        b.append(text(ax0 + per * (d + 0.5), 168, f"day {d + 1}", "tx", "middle"))
-    b.append(rect(ax0, 173, ax1 - ax0, 34, fill=GREY_SOFT, stroke="none", rx=4))
-    b.append(text((ax0 + ax1) / 2, 186, "p_align ≈ 2 × window / T_sid ≈ 2% of lenses", "t", "middle"))
-    b.append(text((ax0 + ax1) / 2, 201, "the same for all bursts of a source: all copies or none", "tx", "middle"))
+        b.append(text(ax0 + per * (d + 0.5), 171, f"day {d + 1}", "tx", "middle"))
+    b.append(rect(ax0, 175, ax1 - ax0, 32, fill=GREY_SOFT, stroke="none", rx=4))
+    b.append(text((ax0 + ax1) / 2, 186.5, "p_align ≈ 2 × window / T_sid ≈ 2% of lenses", "t", "middle"))
+    b.append(text((ax0 + ax1) / 2, 203.5, "the offset is the same for every burst", "tx", "middle"))
     b.append(rect(ax0 + 2, 40, 9, 7, fill=ORANGE_SOFT, stroke="none", rx=1) + text(ax0 + 14, 46, "transit window", "tx"))
-    b.append(f'<line x1="{ax0 + 80}" y1="{47}" x2="{ax0 + 80}" y2="{40}" stroke="{BLUE}" stroke-width="2"/>' + text(ax0 + 84, 46, "recorded burst", "tx"))
-    b.append(f'<line x1="{ax0 + 150}" y1="{47}" x2="{ax0 + 150}" y2="{40}" stroke="{ORANGE}" stroke-width="2"/>' + text(ax0 + 154, 46, "its copy", "tx"))
+    b.append(f'<line x1="{ax0 + 89}" y1="{47}" x2="{ax0 + 89}" y2="{39}" stroke="{BLUE}" stroke-width="2"/>' + text(ax0 + 93, 46, "recorded burst", "tx"))
+    b.append(f'<line x1="{ax0 + 169}" y1="{47}" x2="{ax0 + 169}" y2="{39}" stroke="{ORANGE}" stroke-width="2"/>' + text(ax0 + 173, 46, "its copy", "tx"))
     page("fig_concept", W, H, "\n".join(b), "Lensed FRB concept")
 
 
 def fig_workflow(reals, pairs):
-    W, H = 716, 236
+    W, H = 716, 248
     b = []
     cols = [(4, 146, "1", "Real CHIME data"), (162, 178, "2", "Pair simulator"), (352, 156, "3", "Siamese correlation net"),
             (520, 192, "4", "Validation, no real positives")]
     for x, w, n, title in cols:
-        b.append(rect(x, 4, w, 176, fill="#fbfaf7", stroke=LINE, rx=6))
-        b.append(f'<circle cx="{x + 14}" cy="17" r="8" fill="{INK}"/>' + text(x + 14, 20.5, n, "tx", "middle", 'fill="#fff" font-weight="bold"'))
+        b.append(rect(x, 4, w, 188, fill="#fbfaf7", stroke=LINE, rx=6))
+        b.append(f'<circle cx="{x + 14}" cy="17" r="8" fill="{INK}"/>' + text(x + 14, 20.7, n, "tx", "middle", 'fill="#fff" font-weight="bold"'))
         b.append(text(x + 27, 21, title, "th"))
     for x0, x1 in ((150, 162), (340, 352), (508, 520)):
-        b.append(arrow(x0 + 1, 92, x1 - 1, 92, sw=1.4))
+        b.append(arrow(x0 + 1, 98, x1 - 1, 98, sw=1.4))
     # 1: real bursts
     for k, (img, m) in enumerate(reals[:3]):
         b.append(tile(18 + k * 9, 34 + k * 9, 70, 56, img, mask=m, border="#9a998f"))
     b.append(tile(104, 34, 40, 32, reals[3][0], mask=reals[3][1], border="#9a998f"))
     b.append(tile(104, 72, 40, 32, reals[4][0], mask=reals[4][1], border="#9a998f"))
-    b.append(text(14, 122, "981 bursts · 83 repeaters", "t"))
-    b.append(text(14, 134, "Catalog 2, 400 to 800 MHz", "ts"))
-    b.append(text(14, 150, "→ 950 noise-free templates", "ts"))
-    b.append(text(14, 161, "→ 856 real noise backgrounds", "ts"))
-    b.append(text(14, 172, "bursts split 60/20/20, by source", "tx"))
+    b.append(text(14, 126, "981 bursts · 83 repeaters", "t"))
+    b.append(text(14, 139, "Catalog 2, 400 to 800 MHz", "ts"))
+    b.append(text(14, 155, "→ 950 noise-free templates", "ts"))
+    b.append(text(14, 168, "→ 854 noise backgrounds", "ts"))
+    b.append(text(14, 184, "split by source: 780/96/105", "tx"))
     # 2: four classes
-    names = [("lensed", "same burst twice", BLUE), ("repeat", "two bursts, one source", INK2),
+    names = [("lensed", "one burst twice", BLUE), ("repeat", "one source", INK2),
              ("impostor", "shared imprint", ORANGE), ("unrelated", "two sources", MUTED)]
     for k, (nm, sub, col) in enumerate(names):
-        gx, gy = 170 + (k % 2) * 86, 32 + (k // 2) * 66
+        gx, gy = 170 + (k % 2) * 86, 32 + (k // 2) * 63
         (ia, ma), (ib, mb) = pairs[nm]
         b.append(tile(gx, gy + 12, 38, 30, ia, mask=ma, border=col, bw=1.1 if nm in ("lensed", "impostor") else 0.8))
         b.append(tile(gx + 42, gy + 12, 38, 30, ib, mask=mb, border=col, bw=1.1 if nm in ("lensed", "impostor") else 0.8))
         b.append(text(gx, gy + 8, nm, "tb", extra=f'fill="{col}"'))
-        b.append(text(gx, gy + 52, sub, "tx"))
-    b.append(text(170, 165, "+ nuisances per member: time shift, ΔDM,", "tx"))
-    b.append(text(170, 174, "scattering, scintillation; frozen, hashed sets", "tx"))
+        b.append(text(gx, gy + 53, sub, "tx"))
+    b.append(text(170, 163, "+ nuisances for each member:", "tx"))
+    b.append(text(170, 174.5, "shift, ΔDM, scatter, scintillation", "tx"))
+    b.append(text(170, 186, "→ frozen, hashed sets", "tx"))
     # 3: network sketch
     y0 = 40
     b.append(tile(364, y0, 30, 24, pairs["lensed"][0][0], border=BLUE))
     b.append(tile(364, y0 + 32, 30, 24, pairs["lensed"][1][0], border=BLUE))
-    b.append(f'<path d="M408,{y0 + 2} L436,{y0 + 8} L436,{y0 + 18} L408,{y0 + 24} z" fill="{GREY_SOFT}" stroke="#9a998f" stroke-width="0.8"/>')
-    b.append(f'<path d="M408,{y0 + 34} L436,{y0 + 40} L436,{y0 + 50} L408,{y0 + 56} z" fill="{GREY_SOFT}" stroke="#9a998f" stroke-width="0.8"/>')
-    b.append(text(414, y0 + 31, "g", "tx it", "middle"))
+    b.append(f'<path d="M400,{y0 + 2} L426,{y0 + 8} L426,{y0 + 18} L400,{y0 + 24} z" fill="{GREY_SOFT}" stroke="#9a998f" stroke-width="0.8"/>')
+    b.append(f'<path d="M400,{y0 + 34} L426,{y0 + 40} L426,{y0 + 50} L400,{y0 + 56} z" fill="{GREY_SOFT}" stroke="#9a998f" stroke-width="0.8"/>')
+    b.append(text(412, y0 + 31, "g", "tx it", "middle"))
     b.append(rect(436, y0 + 10, 44, 36, fill=ORANGE_SOFT, stroke="#e3a88b", rx=3))
     xs = np.linspace(440, 476, 25)
     prof = np.exp(-0.5 * ((xs - 462) / 3.5) ** 2) * 0.9 + 0.08 * np.random.default_rng(3).normal(size=25)
-    pts = " ".join(f"{x:.1f},{y0 + 42 - 26 * p:.1f}" for x, p in zip(xs, prof))
+    pts = " ".join(f"{x:.1f},{y0 + 39 - 24 * p:.1f}" for x, p in zip(xs, prof))
     b.append(f'<polyline points="{pts}" fill="none" stroke="{ORANGE}" stroke-width="1"/>')
     b.append(text(458, y0 + 6, "align ρ(ℓ)", "tx", "middle"))
-    b.append(arrow(429, y0 + 13, 435, y0 + 22) + arrow(429, y0 + 45, 435, y0 + 36))
-    b.append(f'<circle cx="494" cy="{y0 + 28}" r="10" fill="{GREEN_SOFT}" stroke="{GREEN}" stroke-width="0.9"/>')
+    b.append(arrow(427, y0 + 13, 435, y0 + 20) + arrow(427, y0 + 45, 435, y0 + 38))
+    b.append(f'<circle cx="494" cy="{y0 + 28}" r="11.5" fill="{GREEN_SOFT}" stroke="{GREEN}" stroke-width="0.9"/>')
     b.append(text(494, y0 + 31, "fuse", "tx", "middle"))
-    b.append(arrow(481, y0 + 28, 484, y0 + 28))
-    b.append(text(364, y0 + 74, "1. shared encoder, 2-sample resolution", "tx"))
-    b.append(text(364, y0 + 85, "2. soft alignment over ±24 samples", "tx"))
-    b.append(text(364, y0 + 96, "3. fuse |g_A − g_B| and g_A ⊙ g_B", "tx"))
-    b.append(text(364, y0 + 108, "4. 4-class head → score s(A, B)", "tx"))
-    b.append(rect(364, 152, 136, 20, fill=BLUE_SOFT, stroke="none", rx=4))
-    b.append(text(432, 165, "259k parameters", "t", "middle", f'fill="{BLUE}"'))
+    b.append(arrow(480, y0 + 28, 482.5, y0 + 28))
+    b.append(text(360, y0 + 76, "1. shared encoder g", "tx"))
+    b.append(text(360, y0 + 89, "2. align over ±24 samples", "tx"))
+    b.append(text(360, y0 + 102, "3. fuse |g_A − g̃_B|, g_A ⊙ g̃_B", "tx"))
+    b.append(text(360, y0 + 116.5, "4. four logits → score s(A, B)", "tx"))
+    b.append(rect(362, 164, 136, 20, fill=BLUE_SOFT, stroke="none", rx=4))
+    b.append(text(430, 178, "259k parameters", "t", "middle", f'fill="{BLUE}"'))
     # 4: validation rows
-    rows = [("Pre-registered test", "all 80 sources, run once", "+0.23 recall"),
-            ("Real cross-source pairs", "vs per-pair twins", "FPR \u2248 1%"),
-            ("Real-burst copies", "vs template copies", "ratio 0.97"),
-            ("Second-machine rerun", "data, sets, training", "7/7 hashes")]
+    rows = [("Pre-registered test", "recall gain, 80 sources", "+0.23"),
+            ("Real cross-source pairs", "FPR at twin threshold", "1.0%"),
+            ("Real-burst copies", "recall / template recall", "0.97"),
+            ("Second-machine rerun", "frozen-set hashes match", "7/7")]
     for k, (a, s_, badge) in enumerate(rows):
-        y = 34 + k * 36
-        b.append(rect(528, y, 176, 30, fill="#ffffff", stroke=LINE, rx=4))
-        b.append(f'<circle cx="539" cy="{y + 15}" r="4.5" fill="{GREEN}"/>' + text(539, y + 18, "\u2713", "tx", "middle", 'fill="#fff"'))
-        b.append(text(548, y + 13, a, "tx", extra=f'fill="{INK}"') + text(548, y + 24, s_, "tx"))
-        b.append(rect(646, y + 9, 54, 13, fill=GREEN_SOFT, stroke="none", rx=3))
-        b.append(text(673, y + 18.5, badge, "tx", "middle", f'fill="{GREEN}" font-weight="bold"'))
+        y = 32 + k * 39
+        b.append(rect(528, y, 176, 34, fill="#ffffff", stroke=LINE, rx=4))
+        b.append(f'<circle cx="539" cy="{y + 17}" r="4.5" fill="{GREEN}"/>' + text(539, y + 20, "\u2713", "tx", "middle", 'style="fill:#fff;font-size:9px"'))
+        b.append(text(548, y + 14, a, "tx", extra=f'fill="{INK}"') + text(548, y + 27, s_, "tx"))
+        b.append(rect(665, y + 9.5, 35, 15, fill=GREEN_SOFT, stroke="none", rx=3))
+        b.append(text(682.5, y + 20.8, badge, "tx", "middle", f'fill="{GREEN}" font-weight="bold"'))
     # deployment strip
-    b.append(rect(4, 188, 708, 44, fill=GREY_SOFT, stroke="none", rx=6))
-    b.append(f'<circle cx="18" cy="210" r="8" fill="{INK}"/>' + text(18, 213.5, "5", "tx", "middle", 'fill="#fff" font-weight="bold"'))
-    b.append(text(32, 205, "Deployment: where can the detector work?", "th"))
-    b.append(text(32, 220, "Timing test on burst lists (false alarms checked on 166,000 scrambles) and survey-geometry simulation "
-                           "→ copies are recorded for only ~2% of lenses at a transit telescope;", "ts"))
-    b.append(text(32, 230, "an all-sky monitor watching the same sources would find ~50× more lensed repeaters.", "ts"))
+    b.append(rect(4, 200, 708, 44, fill=GREY_SOFT, stroke="none", rx=6))
+    b.append(f'<circle cx="18" cy="222" r="8" fill="{INK}"/>' + text(18, 225.7, "5", "tx", "middle", 'fill="#fff" font-weight="bold"'))
+    b.append(text(32, 213, "Deployment: where can the detector work?", "th"))
+    b.append(text(32, 226, "Timing test on burst lists (166,000 scrambles) and survey-geometry simulation: a transit telescope records copies for "
+                           "only ~2% of lenses;", "ts"))
+    b.append(text(32, 238.5, "an all-sky monitor watching the same sources would find 20 to 50× more lensed repeaters.", "ts"))
     page("fig_workflow", W, H, "\n".join(b), "Workflow")
 
 
@@ -382,7 +383,7 @@ def fig_arch(pairs):
     # encoder trapezoids
     for y in (22, 104):
         b.append(f'<path d="M74,{y} L132,{y + 9} L132,{y + 33} L74,{y + 42} z" fill="{GREY_SOFT}" stroke="#9a998f" stroke-width="0.9"/>')
-        b.append(text(103, y + 19, "asinh +", "tx", "middle") + text(103, y + 29, "4 conv blocks", "tx", "middle"))
+        b.append(text(103, y + 19, "asinh +", "tx", "middle") + text(103, y + 30, "4 conv", "tx", "middle"))
         b.append(arrow(63, y + 21, 73, y + 21))
     b.append(f'<path d="M103,66 L103,102" stroke="{MUTED}" stroke-width="0.9" stroke-dasharray="2 2"/>')
     b.append(text(107, 87, "shared g", "tx"))
@@ -398,8 +399,8 @@ def fig_arch(pairs):
     b.append(arrow(133, 43, 141, 43) + arrow(133, 125, 141, 125))
     # correlation layer with a computed profile
     cx0 = 196
-    b.append(rect(cx0, 52, 104, 74, fill=ORANGE_SOFT, stroke="#e3a88b", rx=4))
-    b.append(text(cx0 + 52, 64, "correlation layer", "tb", "middle"))
+    b.append(rect(cx0, 50, 104, 80, fill=ORANGE_SOFT, stroke="#e3a88b", rx=4))
+    b.append(text(cx0 + 52, 62, "correlation layer", "tb", "middle"))
     ta = ia.mean(0)
     tb = ib.mean(0)
     lags = np.arange(-12, 13)
@@ -411,46 +412,47 @@ def fig_arch(pairs):
     b.append(f'<polyline points="{pts}" fill="none" stroke="{ORANGE}" stroke-width="1.3"/>')
     k = int(np.argmax(rho))
     b.append(f'<circle cx="{px[k]:.1f}" cy="{112 - 34 * rho[k]:.1f}" r="2" fill="{ORANGE}"/>')
-    b.append(text(cx0 + 52, 122, "ρ(ℓ), lags ±24 samples", "tx", "middle"))
+    b.append(text(cx0 + 52, 124.5, "ρ(ℓ), ±24 samples", "tx", "middle"))
     b.append(arrow(176, 44, cx0 - 1, 70) + arrow(176, 126, cx0 - 1, 108))
     # softmax weights + soft alignment
     sx0 = 316
-    b.append(rect(sx0, 52, 92, 74, fill="#ffffff", stroke=LINE, rx=4))
-    b.append(text(sx0 + 46, 64, "soft alignment", "tb", "middle"))
+    b.append(rect(sx0, 50, 92, 80, fill="#ffffff", stroke=LINE, rx=4))
+    b.append(text(sx0 + 46, 62, "soft alignment", "tb", "middle"))
     w = np.exp(10 * (rho - 1))
     w /= w.sum()
     bx = np.linspace(sx0 + 10, sx0 + 82, len(lags))
     for x, v in zip(bx, w):
-        b.append(f'<rect x="{x - 1.2:.1f}" y="{100 - 30 * v / w.max():.1f}" width="2.4" height="{30 * v / w.max():.1f}" fill="{ORANGE}"/>')
-    b.append(f'<line x1="{sx0 + 8}" y1="100" x2="{sx0 + 84}" y2="100" stroke="{MUTED}" stroke-width="0.6"/>')
-    b.append(text(sx0 + 46, 111, "w_ℓ ∝ exp(β ρ(ℓ))", "tx", "middle") + text(sx0 + 46, 121, "g̃_B = Σ w_ℓ g_B(ℓ)", "tx", "middle"))
+        b.append(f'<rect x="{x - 1.2:.1f}" y="{97 - 30 * v / w.max():.1f}" width="2.4" height="{30 * v / w.max():.1f}" fill="{ORANGE}"/>')
+    b.append(f'<line x1="{sx0 + 8}" y1="97" x2="{sx0 + 84}" y2="97" stroke="{MUTED}" stroke-width="0.6"/>')
+    b.append(text(sx0 + 46, 108.5, "w_ℓ ∝ exp(β ρ(ℓ))", "tx", "middle") + text(sx0 + 46, 123.5, "g̃_B = Σ w_ℓ g_B(ℓ)", "tx", "middle"))
     b.append(arrow(301, 89, sx0 - 1, 89))
     # fusion
     fx = 432
+    b.append(rect(fx - 16, 54, 32, 70, fill="#ffffff", stroke=LINE, rx=6))
     b.append(f'<circle cx="{fx}" cy="70" r="11" fill="{GREEN_SOFT}" stroke="{GREEN}" stroke-width="1"/>' + text(fx, 73.5, "|−|", "t", "middle"))
     b.append(f'<circle cx="{fx}" cy="108" r="11" fill="{GREEN_SOFT}" stroke="{GREEN}" stroke-width="1"/>' + text(fx, 112, "⊙", "t", "middle"))
     b.append(arrow(409, 82, fx - 11, 72) + arrow(409, 96, fx - 11, 106))
-    b.append(text(fx - 4, 47, "fusion", "tb", "end"))
-    b.append(f'<path d="M176,40 C 300,10 400,14 {fx},58" stroke="{MUTED}" stroke-width="0.8" fill="none" stroke-dasharray="2 2" marker-end="url(#ah)"/>')
-    b.append(text(300, 20, "g_A", "tx it", "middle"))
+    b.append(text(fx + 8, 48, "fusion", "tb", "start"))
+    b.append(f'<path d="M176,40 C 300,10 400,14 {fx},53" stroke="{MUTED}" stroke-width="0.8" fill="none" stroke-dasharray="2 2" marker-end="url(#ah)"/>')
+    b.append(text(300, 13, "g_A", "tx it", "middle"))
     # head
     hx = 460
     b.append(stack(hx, 76, GREEN_SOFT))
     b.append(arrow(fx + 11, 70, hx - 1, 84) + arrow(fx + 11, 108, hx - 1, 92))
     b.append(text(hx + 15, 70, "128 ch.", "tx", "middle"))
-    b.append(rect(510, 66, 56, 46, fill="#ffffff", stroke=LINE, rx=4))
-    b.append(text(538, 82, "2 conv", "tx", "middle") + text(538, 92, "mean + max", "tx", "middle") + text(538, 102, "pool", "tx", "middle"))
-    b.append(arrow(495, 89, 509, 89))
+    b.append(rect(506, 66, 64, 46, fill="#ffffff", stroke=LINE, rx=4))
+    b.append(text(538, 80, "2 conv", "tx", "middle") + text(538, 92, "mean + max", "tx", "middle") + text(538, 104, "pool", "tx", "middle"))
+    b.append(arrow(495, 89, 505, 89))
     # correlation profile skip
-    b.append(f'<path d="M248,127 C 260,165 520,170 596,116" stroke="{ORANGE}" stroke-width="0.9" fill="none" stroke-dasharray="3 2" marker-end="url(#aho)"/>')
-    b.append(text(420, 165, "correlation profile ρ also feeds the head", "tx", "middle", f'fill="{ORANGE}"'))
+    b.append(f'<path d="M248,131 C 262,166 520,170 596,116" stroke="{ORANGE}" stroke-width="0.9" fill="none" stroke-dasharray="3 2" marker-end="url(#aho)"/>')
+    b.append(text(420, 167, "correlation profile ρ also feeds the head", "tx", "middle", f'fill="{ORANGE}"'))
     # MLP
     mx = 580
     for i, n in enumerate((4, 5, 4)):
         for j in range(n):
             yy = 89 + (j - (n - 1) / 2) * 10
             b.append(f'<circle cx="{mx + i * 16}" cy="{yy:.1f}" r="3" fill="#ffffff" stroke="{INK2}" stroke-width="0.8"/>')
-    b.append(arrow(567, 89, mx - 5, 89))
+    b.append(arrow(570.5, 89, mx - 3.5, 89))
     b.append(text(mx + 16, 61, "MLP", "tx", "middle"))  # above the nodes: the profile arrow enters from below
     # outputs
     ox0 = 628
@@ -461,8 +463,8 @@ def fig_arch(pairs):
         b.append(text(ox0 + 64 * p + 4, y + 8, lab, "tx"))
     b.append(arrow(mx + 36, 89, ox0 - 2, 89))
     b.append(text(ox0, 54, "4 logits", "tb"))
-    b.append(text(ox0, 132, "score = log-odds of", "tx") + text(ox0, 141, "lensed vs. the rest;", "tx"))
-    b.append(text(ox0, 150, "both orders averaged", "tx"))
+    b.append(text(ox0 - 10, 137, "score = log-odds of", "tx") + text(ox0 - 10, 149, "lensed vs. the rest,", "tx"))
+    b.append(text(ox0 - 10, 161, "orders averaged", "tx"))
     page("fig_arch", W, H, "\n".join(b), "Model 6 architecture")
 
 

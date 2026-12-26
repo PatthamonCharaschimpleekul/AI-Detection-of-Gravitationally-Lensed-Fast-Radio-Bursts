@@ -18,7 +18,7 @@ TB = ROOT / "03_models_benchmark" / "track_B_pairs"
 BINS = [(10, 15), (15, 25), (25, 50), (50, np.inf)]
 BLUE, INK, INK2, GRID = "#2a78d6", "#0b0b0b", "#52514e", "#e4e3df"
 # Type 42 (TrueType) fonts and the paper's serif face: IEEE PDF checks reject Type 3 fonts
-plt.rcParams.update({"font.size": 8, "pdf.fonttype": 42, "ps.fonttype": 42, "font.family": "serif",
+plt.rcParams.update({"font.size": 9, "pdf.fonttype": 42, "ps.fonttype": 42, "font.family": "serif",
                      "font.serif": ["Times New Roman", "Nimbus Roman", "DejaVu Serif"], "mathtext.fontset": "stix"})
 NAMES = ["Cross-corr. (16)", "Physics fit (16)", "Feature GBM"]
 
@@ -107,10 +107,10 @@ def plot(curves, val_m6=None):
         ax.spines[k].set_visible(False)
     ax.grid(axis="y", color=GRID, lw=0.6)
     ax.set_axisbelow(True)
-    ax.tick_params(colors=INK2, labelsize=7)
-    ax.legend(frameon=False, fontsize=6.5, ncol=2, loc="lower center", bbox_to_anchor=(0.5, 1.0), columnspacing=1.0)
+    ax.tick_params(colors=INK2, labelsize=8.5)
+    ax.legend(frameon=False, fontsize=8.5, ncol=2, loc="lower center", bbox_to_anchor=(0.5, 1.0), columnspacing=1.0)
     fig.tight_layout()
-    fig.savefig(HERE / "fig_snr.pdf")
+    fig.savefig(HERE / "fig_snr.pdf", bbox_inches="tight", pad_inches=0.02)
 
 
 if __name__ == "__main__":

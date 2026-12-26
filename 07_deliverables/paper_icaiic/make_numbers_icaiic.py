@@ -61,9 +61,11 @@ def main():
     base, bias = track_c(""), track_c("_bias15")
     if base and bias:
         out["NexpLo"], out["NexpHi"] = sci1(base["chime"]), sci1(bias["chime"])
-        out["GainAllSkyOne"] = f"{round(base['allsky'] / base['chime'], -1):.0f}"
+        out["GainAllSkyOne"] = f"{round(base['allsky'] / base['chime'], -1):.0f}"  # timing test
+        out["GainAllSkyCopy"] = f"{round(base['allsky_echo'] / base['chime_echo'], -1):.0f}"  # at least one recorded copy
     keys = ["SthreeNpairs", "SthreeTeamMsix", "AblNoalignR", "AblNoalignD", "AblNoimpR", "AblNoimpD", "AblHardnegR",
-            "AblHardnegD", "SthreeRepro", "RealBurstRepro", "ForecastCompact", "NexpLo", "NexpHi", "GainAllSkyOne"]
+            "AblHardnegD", "SthreeRepro", "RealBurstRepro", "ForecastCompact", "NexpLo", "NexpHi", "GainAllSkyOne",
+            "GainAllSkyCopy"]
     (HERE / "numbers_icaiic.tex").write_text("".join(f"\\newcommand{{\\{k}}}{{{out.get(k, rf'\pending{{{k}}}')}}}\n" for k in keys))
     print((HERE / "numbers_icaiic.tex").read_text())
 
