@@ -252,7 +252,7 @@ def fig_concept():
         b.append(f'<line x1="{t}" y1="{ty - 9}" x2="{t}" y2="{ty}" stroke="{BLUE}" stroke-width="2"/>')
         b.append(f'<line x1="{t + dt}" y1="{ty - 6}" x2="{t + dt}" y2="{ty}" stroke="{ORANGE}" stroke-width="2"/>')
     b.append(f'<path d="M{t1[0]},{ty - 13} L{t1[0] + dt},{ty - 13}" stroke="{INK2}" stroke-width="0.8" marker-start="url(#ah)" marker-end="url(#ah)"/>')
-    b.append(text(14, ty - 18, "Δt of days to months, identical for every burst", "tx"))
+    b.append(text(14, ty - 18, "Δt of days to months, nearly identical for every burst", "tx"))
     # panel (b): transit alignment
     X0 = 464
     b.append(rect(X0, 4, 248, 206, fill="#ffffff", stroke=LINE, rx=6))
@@ -287,7 +287,7 @@ def fig_concept():
         b.append(text(ax0 + per * (d + 0.5), 171, f"day {d + 1}", "tx", "middle"))
     b.append(rect(ax0, 175, ax1 - ax0, 32, fill=GREY_SOFT, stroke="none", rx=4))
     b.append(text((ax0 + ax1) / 2, 186.5, "p_align ≈ 2 × window / T_sid ≈ 2% of lenses", "t", "middle"))
-    b.append(text((ax0 + ax1) / 2, 203.5, "the offset is the same for every burst", "tx", "middle"))
+    b.append(text((ax0 + ax1) / 2, 203.5, "the offset is nearly the same for every burst", "tx", "middle"))
     b.append(rect(ax0 + 2, 40, 9, 7, fill=ORANGE_SOFT, stroke="none", rx=1) + text(ax0 + 14, 46, "transit window", "tx"))
     b.append(f'<line x1="{ax0 + 89}" y1="{47}" x2="{ax0 + 89}" y2="{39}" stroke="{BLUE}" stroke-width="2"/>' + text(ax0 + 93, 46, "recorded burst", "tx"))
     b.append(f'<line x1="{ax0 + 169}" y1="{47}" x2="{ax0 + 169}" y2="{39}" stroke="{ORANGE}" stroke-width="2"/>' + text(ax0 + 173, 46, "its copy", "tx"))
@@ -368,8 +368,8 @@ def fig_workflow(reals, pairs):
     b.append(f'<circle cx="18" cy="222" r="8" fill="{INK}"/>' + text(18, 225.7, "5", "tx", "middle", 'fill="#fff" font-weight="bold"'))
     b.append(text(32, 213, "Deployment: where can the detector work?", "th"))
     b.append(text(32, 226, "Timing test on burst lists (166,000 scrambles) and survey-geometry simulation: a transit telescope records copies for "
-                           "only ~2% of lenses;", "ts"))
-    b.append(text(32, 238.5, "an all-sky monitor watching the same sources would find 20 to 50× more lensed repeaters.", "ts"))
+                           "a median of ~2% of lenses;", "ts"))
+    b.append(text(32, 238.5, "an equally sensitive, always-on all-sky monitor of these sources would find 20 to 50× more lensed repeaters.", "ts"))
     page("fig_workflow", W, H, "\n".join(b), "Workflow")
 
 
